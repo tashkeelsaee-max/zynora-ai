@@ -21,28 +21,23 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{
  background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif;
- overflow-x:hidden;
+ font-family:Inter,Arial,sans-serif;overflow-x:hidden;
 }
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 .container{width:min(1120px,92%);margin:auto}
 
-/* NAVBAR */
 .navbar{
  height:75px;display:flex;align-items:center;
  justify-content:space-between;border-bottom:1px solid var(--border);
- background:#080f1c;position:sticky;top:0;z-index:30;
- padding:0 4%;
+ background:#080f1c;position:sticky;top:0;z-index:30;padding:0 4%;
 }
 .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px}
 .logo{
- width:39px;height:39px;border-radius:12px;
- display:grid;place-items:center;
+ width:39px;height:39px;border-radius:12px;display:grid;place-items:center;
  background:linear-gradient(135deg,#11b9d7,#176ee9);
- color:white;font-size:25px;
- box-shadow:0 0 22px #0e9bc65c;
+ color:white;font-size:25px;box-shadow:0 0 22px #0e9bc65c;
 }
 .brand span{color:#21c6e3}
 .navlinks{display:flex;align-items:center;gap:27px;color:#a8b9cc;font-size:13px}
@@ -60,18 +55,16 @@ a{color:inherit;text-decoration:none}
 .btn-outline{color:#d9e9f7;background:transparent;border:1px solid var(--border)}
 .menu-btn{display:none;background:transparent;color:white;border:0;font-size:24px}
 
-/* HERO */
 .hero{
  min-height:540px;display:flex;align-items:center;position:relative;
  overflow:hidden;padding:75px 0 60px;
- background:
- radial-gradient(ellipse at 80% 35%,#0d47704a,transparent 48%),
+ background:radial-gradient(ellipse at 80% 35%,#0d47704a,transparent 48%),
  radial-gradient(ellipse at 10% 90%,#075c6a25,transparent 45%);
 }
 .hero:before,.hero:after{
  content:"";position:absolute;border:1px solid #1c9fc322;
- width:360px;height:360px;border-radius:50%;
- right:-130px;top:45px;pointer-events:none;
+ width:360px;height:360px;border-radius:50%;right:-130px;top:45px;
+ pointer-events:none;
 }
 .hero:after{width:260px;height:260px;right:-80px;top:95px}
 .hero-grid{
@@ -79,16 +72,12 @@ a{color:inherit;text-decoration:none}
  gap:45px;align-items:center;position:relative;z-index:1;
 }
 .eyebrow{
- display:inline-flex;align-items:center;gap:9px;
- border:1px solid #1bb4d34c;border-radius:30px;
- padding:9px 14px;color:#66d9ed;font-size:12px;
+ display:inline-flex;align-items:center;gap:9px;border:1px solid #1bb4d34c;
+ border-radius:30px;padding:9px 14px;color:#66d9ed;font-size:12px;
  background:#0d34442e;margin-bottom:24px;
 }
 .dot{width:7px;height:7px;border-radius:50%;background:#22d3ee;box-shadow:0 0 12px #22d3ee}
-.hero h1{
- font-size:clamp(39px,5.4vw,66px);line-height:1.08;
- letter-spacing:-2px;max-width:650px;
-}
+.hero h1{font-size:clamp(39px,5.4vw,66px);line-height:1.08;letter-spacing:-2px;max-width:650px}
 .hero h1 span{
  background:linear-gradient(90deg,#19c6df,#438cf5);
  -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -97,7 +86,6 @@ a{color:inherit;text-decoration:none}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 .hero-note{font-size:11px;color:#71859c;margin-top:17px}
 
-/* HERO VISUAL */
 .visual{
  min-height:340px;position:relative;border:1px solid #1a78904a;
  border-radius:22px;background:linear-gradient(145deg,#10263b,#0b1423);
@@ -106,119 +94,80 @@ a{color:inherit;text-decoration:none}
 .visual-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
 .visual-title{font-size:13px;font-weight:750}
 .live{font-size:10px;color:#35d6b3}
-.chat-box{
- background:#101f31;border:1px solid var(--border);
- padding:17px;border-radius:13px;margin-bottom:13px;
-}
+.chat-box{background:#101f31;border:1px solid var(--border);padding:17px;border-radius:13px;margin-bottom:13px}
 .chat-label{color:#31c9e1;font-size:10px;margin-bottom:10px}
 .chat-text{font-size:12px;line-height:1.7;color:#c4d4e6}
 .ai-response{border-left:2px solid #16bad4;padding:10px 13px;color:#c5d9e8;font-size:11px;line-height:1.8}
 .visual-bottom{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
 .mini-chip{border:1px solid var(--border);border-radius:20px;padding:7px 11px;color:#9eb6cc;font-size:10px}
-.glow-circle{
- position:absolute;width:130px;height:130px;border-radius:50%;
- background:#13a8cf14;filter:blur(22px);right:0;top:20px;
-}
+.glow-circle{position:absolute;width:130px;height:130px;border-radius:50%;background:#13a8cf14;filter:blur(22px);right:0;top:20px}
 
-/* WORKFLOW */
 .workflow{padding:42px 0 55px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .section-kicker{text-align:center;color:#23c3df;font-size:11px;font-weight:800;letter-spacing:2px}
 .section-title{text-align:center;font-size:29px;margin:12px 0;color:#f2f7ff}
 .section-desc{text-align:center;color:var(--muted);font-size:13px;line-height:1.7;max-width:550px;margin:0 auto 28px}
 .workflow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.stage{
- background:linear-gradient(145deg,#0e1b2d,#0a1422);
- border:1px solid var(--border);border-radius:14px;padding:19px;
-}
+.stage{background:linear-gradient(145deg,#0e1b2d,#0a1422);border:1px solid var(--border);border-radius:14px;padding:19px}
 .stage-number{color:#1ec4e0;font-size:11px;font-weight:800}
 .stage h3{font-size:15px;margin:12px 0 8px}
 .stage p{font-size:12px;line-height:1.7;color:var(--muted)}
-.stage-icon{
- width:35px;height:35px;border-radius:10px;
- background:#0b718b30;color:#48d7ec;
- display:grid;place-items:center;font-size:17px;
-}
+.stage-icon{width:35px;height:35px;border-radius:10px;background:#0b718b30;color:#48d7ec;display:grid;place-items:center;font-size:17px}
 
-/* TOOLS */
 .tools-section{padding:65px 0 70px}
 .tools-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:23px}
 .tools-heading h2{font-size:25px}
 .tools-heading p{color:var(--muted);font-size:12px;margin-top:8px}
-.tool-search{
- width:220px;background:#0d1929;border:1px solid var(--border);
- color:white;border-radius:10px;padding:11px 13px;outline:none;
-}
+.tool-search{width:220px;background:#0d1929;border:1px solid var(--border);color:white;border-radius:10px;padding:11px 13px;outline:none}
 .tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .tool-card{
  background:linear-gradient(145deg,#101d2e,#0b1524);
  border:1px solid var(--border);border-radius:15px;
  padding:12px;cursor:pointer;transition:.25s;min-width:0;
 }
-.tool-card:hover{
- transform:translateY(-4px);border-color:#17b8d4a1;
- box-shadow:0 10px 30px #0004,0 0 17px #0da9c21c;
-}
+.tool-card:hover{transform:translateY(-4px);border-color:#17b8d4a1;box-shadow:0 10px 30px #0004,0 0 17px #0da9c21c}
+
+/* ALL TOOL IMAGES ARE SQUARE */
 .tool-image{
- width:100%;height:112px;object-fit:cover;
- border-radius:10px;display:block;background:#172b3f;
-}
-.tool-card h3{font-size:14px;margin:12px 2px 6px}
-.tool-card p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 2px}
-.tool-tag{
- display:inline-block;margin:11px 2px 2px;
- border:1px solid #159cb84c;color:#48c9df;
- border-radius:20px;padding:5px 9px;font-size:9px;font-weight:800;
+ width:100%;
+ aspect-ratio:1 / 1;
+ height:auto;
+ object-fit:contain;
+ object-position:center;
+ display:block;
+ border-radius:12px;
+ background:#172b3f;
 }
 
-/* TOOL PANEL */
-.tool-panel{
- display:none;margin-top:25px;padding:22px;
- background:#0e1a2a;border:1px solid var(--border);border-radius:16px;
-}
+.tool-card h3{font-size:14px;margin:12px 2px 6px}
+.tool-card p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 2px}
+.tool-tag{display:inline-block;margin:11px 2px 2px;border:1px solid #159cb84c;color:#48c9df;border-radius:20px;padding:5px 9px;font-size:9px;font-weight:800}
+
+.tool-panel{display:none;margin-top:25px;padding:22px;background:#0e1a2a;border:1px solid var(--border);border-radius:16px}
 .tool-panel.show{display:block}
 .tool-panel h2{margin:18px 0 8px}
 .tool-panel p{color:var(--muted);font-size:13px}
 .tool-panel textarea,.tool-panel input,.tool-panel select{
  display:block;width:100%;padding:14px;margin:12px 0;
- background:#081321;border:1px solid var(--border);
- border-radius:10px;color:white;outline:none;
+ background:#081321;border:1px solid var(--border);border-radius:10px;color:white;outline:none;
 }
 .tool-panel textarea{min-height:120px;resize:vertical}
-.output{
- background:#081321;border:1px solid var(--border);
- padding:15px;border-radius:10px;margin-top:14px;
- color:#c8d9e8;white-space:pre-wrap;font-size:13px;min-height:48px;
-}
+.output{background:#081321;border:1px solid var(--border);padding:15px;border-radius:10px;margin-top:14px;color:#c8d9e8;white-space:pre-wrap;font-size:13px;min-height:48px}
 
-/* FOOTER */
 footer{border-top:1px solid var(--border);padding:32px 4%;color:#71849b;font-size:12px}
 .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 
-/* AUTH */
-.overlay{
- display:none;position:fixed;inset:0;background:#020711df;
- z-index:60;align-items:center;justify-content:center;padding:18px;
-}
+.overlay{display:none;position:fixed;inset:0;background:#020711df;z-index:60;align-items:center;justify-content:center;padding:18px}
 .overlay.show{display:flex}
-.auth-box{
- width:100%;max-width:400px;background:#0e1b2d;
- border:1px solid #1a9dbb55;border-radius:18px;padding:25px;
- box-shadow:0 20px 70px #0009;
-}
+.auth-box{width:100%;max-width:400px;background:#0e1b2d;border:1px solid #1a9dbb55;border-radius:18px;padding:25px;box-shadow:0 20px 70px #0009}
 .auth-box h2{margin:18px 0 7px}
 .auth-box p{font-size:13px;color:var(--muted);line-height:1.6}
-.auth-box input{
- width:100%;padding:13px;margin-top:12px;
- background:#081321;border:1px solid var(--border);
- color:white;border-radius:10px;outline:none;
-}
+.auth-box input{width:100%;padding:13px;margin-top:12px;background:#081321;border:1px solid var(--border);color:white;border-radius:10px;outline:none}
 .auth-box button.submit{width:100%;margin-top:15px}
 .auth-box .close{float:right;background:#17263a;color:white;border:0;border-radius:50%;width:30px;height:30px}
 .auth-note{text-align:center;color:#9aacc1;font-size:12px;margin-top:14px}
 .auth-note a{color:#32c6df}
 #authMessage{color:#53d5e8;line-height:1.6}
 
-/* MOBILE */
 @media(max-width:760px){
  .navbar{height:66px;padding:0 4%}
  .navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:#0b1524;padding:20px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--border)}
@@ -242,7 +191,6 @@ footer{border-top:1px solid var(--border);padding:32px 4%;color:#71849b;font-siz
  .tool-search{width:100%}
  .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
  .tool-card{padding:9px;border-radius:13px}
- .tool-image{height:90px}
  .tool-card h3{font-size:12px;margin-top:10px}
  .tool-card p{font-size:10px}
  .tool-tag{font-size:8px;padding:4px 7px}
@@ -251,7 +199,6 @@ footer{border-top:1px solid var(--border);padding:32px 4%;color:#71849b;font-siz
 @media(max-width:360px){
  .hero h1{font-size:36px}
  .tools-grid{gap:8px}
- .tool-image{height:78px}
 }
 </style>
 </head>
@@ -278,16 +225,12 @@ footer{border-top:1px solid var(--border);padding:32px 4%;color:#71849b;font-siz
   <div>
    <div class="eyebrow"><span class="dot"></span> ONE WORKSPACE. ENDLESS POSSIBILITIES.</div>
    <h1>Your ideas.<br>Your tools.<br><span>One AI platform.</span></h1>
-   <p class="hero-copy">
-    Meet Zynora AI — your intelligent workspace for writing,
-    creating, translating and discovering. Everything you need
-    to turn ideas into meaningful work, all in one place.
-   </p>
+   <p class="hero-copy">Meet Zynora AI — your intelligent workspace for writing, creating, translating and discovering. Everything you need to turn ideas into meaningful work, all in one place.</p>
    <div class="hero-actions">
     <button class="btn btn-primary" onclick="goToTools()">Start creating&nbsp; →</button>
     <button class="btn btn-outline" onclick="document.getElementById('workflow').scrollIntoView({behavior:'smooth'})">Explore platform</button>
    </div>
-   <div class="hero-note">✦ Simple to use &nbsp; · &nbsp; Built for everyone &nbsp; · &nbsp; One intelligent workspace</div>
+   <div class="hero-note">✦ Simple to use · Built for everyone · One intelligent workspace</div>
   </div>
 
   <div class="visual">
@@ -303,12 +246,9 @@ footer{border-top:1px solid var(--border);padding:32px 4%;color:#71849b;font-siz
    <div class="chat-box">
     <div class="chat-label">✦ ZYNORA AI WORKFLOW</div>
     <div class="ai-response">
-     <b>01 — Understand</b><br>
-     Discover your goal and requirements.<br><br>
-     <b>02 — Create</b><br>
-     Organize ideas and build your content.<br><br>
-     <b>03 — Improve</b><br>
-     Refine your work and prepare the result.
+     <b>01 — Understand</b><br>Discover your goal and requirements.<br><br>
+     <b>02 — Create</b><br>Organize ideas and build your content.<br><br>
+     <b>03 — Improve</b><br>Refine your work and prepare the result.
     </div>
    </div>
    <div class="visual-bottom">
@@ -359,7 +299,6 @@ footer{border-top:1px solid var(--border);padding:32px 4%;color:#71849b;font-siz
  </div>
 
  <div class="tools-grid" id="toolsGrid">
-
   <div class="tool-card" data-name="AI Assistant" onclick="openTool('AI Assistant')">
    <img class="tool-image" src="AIassistant.jpg" alt="AI Assistant">
    <h3>AI Assistant</h3>
@@ -432,9 +371,7 @@ footer{border-top:1px solid var(--border);padding:32px 4%;color:#71849b;font-siz
   <input id="email" type="email" placeholder="Email address">
   <input id="password" type="password" placeholder="Password">
   <button class="btn btn-primary submit" id="authSubmit" onclick="submitAuth()">Sign in</button>
-  <div class="auth-note" id="authSwitch">
-   New here? <a href="#" onclick="switchAuth('signup');return false">Create an account</a>
-  </div>
+  <div class="auth-note" id="authSwitch">New here? <a href="#" onclick="switchAuth('signup');return false">Create an account</a></div>
   <div class="auth-note" id="authMessage"></div>
  </div>
 </div>
@@ -461,8 +398,7 @@ try{
  auth=firebase.auth();
  auth.onAuthStateChanged(user=>{
   currentUser=user;
-  const b=document.getElementById("authButton");
-  b.textContent=user?"Sign out":"Sign in";
+  document.getElementById("authButton").textContent=user?"Sign out":"Sign in";
  });
 }catch(e){console.error("Firebase:",e)}
 
