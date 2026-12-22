@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zynora AI — Your All-in-One AI Workspace</title>
+<meta name="description" content="Zynora AI is your all-in-one AI workspace for chat, writing, translation and productivity.">
+<style>
+:root {
+  --primary:#6558e8;
+  --primary2:#8878ff;
+  --bg:#f7f8fc;
+  --surface:#ffffff;
+  --text:#202139;
+  --muted:#85889e;
+  --border:#ececf3;
+  --shadow:0 8px 30px rgba(37,35,80,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:255px;background:white;border-right:1px solid var(--border);padding:25px 17px;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:20}
+.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;margin:3px 8px 35px;letter-spacing:-1px}
+.logo-icon{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#6558e8,#a18cff);display:grid;place-items:center;color:white;font-size:22px}
+.nav-label{font-size:10px;font-weight:800;color:#a2a3b4;letter-spacing:1.5px;margin:12px 10px}
+.nav-btn{display:flex;align-items:center;gap:13px;padding:12px 13px;border:0;background:transparent;border-radius:11px;color:#777b91;text-align:left;width:100%;font-size:13px;margin:3px 0;transition:.2s}
+.nav-btn:hover,.nav-btn.active{background:#f0efff;color:var(--primary);font-weight:700}
+.nav-btn .ico{font-size:18px;width:22px;text-align:center}
+.sidebar-bottom{margin-top:auto}
+.plan-box{background:#f5f3ff;border:1px solid #ebe7ff;border-radius:15px;padding:15px;margin:15px 0}
+.plan-box strong{font-size:13px}
+.plan-box p{font-size:11px;color:var(--muted);margin:7px 0 12px}
+.upgrade{width:100%;border:0;background:var(--primary);color:white;border-radius:9px;padding:10px;font-size:12px;font-weight:700}
+.main{margin-left:255px;width:calc(100% - 255px);min-height:100vh}
+.topbar{height:75px;background:rgba(255,255,255,.9);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 35px;position:sticky;top:0;z-index:10}
+.top-left{display:flex;align-items:center;gap:12px}
+.topbar h3{font-size:16px}
+.top-right{display:flex;align-items:center;gap:17px}
+.icon-btn{border:1px solid var(--border);background:white;border-radius:10px;width:38px;height:38px;color:#65677d}
+.avatar{width:36px;height:36px;border-radius:50%;background:#eae6ff;color:var(--primary);display:grid;place-items:center;font-weight:800}
+.content{max-width:1200px;margin:auto;padding:35px}
+.page{display:none}
+.page.active{display:block}
+.welcome{background:linear-gradient(115deg,#6658e9,#9383ff);border-radius:22px;padding:35px;color:white;position:relative;overflow:hidden;margin-bottom:28px}
+.welcome:after{content:"✦";position:absolute;right:45px;top:-40px;font-size:180px;color:#ffffff17}
+.welcome h1{font-size:29px;letter-spacing:-1px;margin-bottom:10px}
+.welcome p{font-size:13px;color:#eeebff;max-width:500px;line-height:1.7}
+.welcome .welcome-tag{display:inline-block;background:#ffffff24;padding:7px 12px;border-radius:20px;font-size:11px;margin-bottom:17px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 16px}
+.section-title h2{font-size:18px}
+.section-title span{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:28px}
+.stat{background:white;border:1px solid var(--border);border-radius:15px;padding:19px}
+.stat .stat-icon{font-size:21px}
+.stat h3{font-size:23px;margin:12px 0 5px}
+.stat p{font-size:11px;color:var(--muted)}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.tool-card{background:white;border:1px solid var(--border);border-radius:16px;padding:20px;text-align:left;transition:.2s;cursor:pointer}
+.tool-card:hover{border-color:#b8afff;transform:translateY(-3px);box-shadow:var(--shadow)}
+.tool-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;font-size:21px;margin-bottom:15px}
+.tool-card h3{font-size:14px;margin-bottom:7px}
+.tool-card p{font-size:11px;line-height:1.6;color:var(--muted)}
+.purple{background:#efedff}.blue{background:#e8f4ff}.pink{background:#fff0f5}.green{background:#e9f9f1}.orange{background:#fff3e7}.yellow{background:#fff9df}
+.chat-layout{display:flex;flex-direction:column;background:white;border:1px solid var(--border);border-radius:18px;min-height:570px;overflow:hidden}
+.chat-heading{padding:20px 23px;border-bottom:1px solid var(--border)}
+.chat-heading h2{font-size:17px}
+.chat-heading p{font-size:11px;color:var(--muted);margin-top:5px}
+.chat-messages{padding:24px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+.message{max-width:85%;padding:14px 16px;border-radius:14px;font-size:13px;line-height:1.7;white-space:pre-wrap}
+.message.bot{background:#f5f4ff;align-self:flex-start}
+.message.user{background:var(--primary);color:white;align-self:flex-end}
+.chat-input{padding:17px;border-top:1px solid var(--border)}
+.chat-input-wrap{display:flex;gap:10px;border:1px solid #e7e5f3;border-radius:13px;padding:9px}
+.chat-input textarea{border:0;outline:0;resize:none;flex:1;min-height:43px;padding:10px;font-size:13px}
+.send-btn{width:44px;border:0;border-radius:10px;background:var(--primary);color:white;font-size:18px}
+.tool-workspace{background:white;border:1px solid var(--border);border-radius:17px;padding:25px}
+.tool-workspace h2{font-size:20px;margin-bottom:8px}
+.tool-workspace>p{font-size:12px;color:var(--muted);margin-bottom:20px}
+.field-label{font-size:12px;font-weight:700;display:block;margin:17px 0 8px}
+.field{width:100%;border:1px solid var(--border);border-radius:11px;padding:13px;outline:none;font-size:13px;background:#fff}
+.field:focus{border-color:var(--primary)}
+textarea.field{min-height:145px;resize:vertical}
+.primary-btn{border:0;background:var(--primary);color:white;border-radius:10px;padding:12px 18px;font-size:12px;font-weight:700;margin-top:15px}
+.secondary-btn{border:1px solid var(--border);background:white;color:var(--text);border-radius:10px;padding:11px 15px;font-size:12px}
+.output{background:#f8f8fc;border:1px solid var(--border);border-radius:12px;padding:15px;margin-top:18px;min-height:70px;font-size:13px;line-height:1.7;white-space:pre-wrap}
+.history-empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.history-empty .big{font-size:40px;margin-bottom:15px}
+.profile-card{background:white;border:1px solid var(--border);border-radius:16px;padding:25px;max-width:600px}
+.mobile-menu{display:none}
+footer{text-align:center;color:#a1a2b2;font-size:10px;padding:30px 0}
+@media(max-width:850px){
+ .sidebar{transform:translateX(-100%);transition:.25s}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%}
+ .mobile-menu{display:block}
+ .topbar{padding:0 17px}
+ .content{padding:20px 15px}
+ .welcome{padding:25px 20px}
+ .welcome h1{font-size:23px}
+ .tools-grid{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:430px){
+ .tools-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .tool-card{padding:14px}
+ .tool-card h3{font-size:12px}
+ .tool-card p{font-size:10px}
+ .stats{gap:9px}
+ .stat{padding:13px}
+ .topbar h3{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="logo"><div class="logo-icon">✦</div>zynora<span style="color:#7768ed">.</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav-btn active" data-page="home"><span class="ico">⌂</span> Dashboard</button>
+  <button class="nav-btn" data-page="chat"><span class="ico">✧</span> AI Assistant</button>
+  <button class="nav-btn" data-page="writing"><span class="ico">✎</span> AI Writer</button>
+  <button class="nav-btn" data-page="translate"><span class="ico">文</span> Translator</button>
+  <button class="nav-btn" data-page="pdf"><span class="ico">▤</span> PDF Tools</button>
+  <div class="nav-label">PERSONAL</div>
+  <button class="nav-btn" data-page="history"><span class="ico">◷</span> Chat History</button>
+  <button class="nav-btn" data-page="profile"><span class="ico">♙</span> My Account</button>
+  <div class="sidebar-bottom">
+    <div class="plan-box">
+      <strong>✦ Upgrade your AI</strong>
+      <p>Unlock more productivity with Zynora Pro.</p>
+      <button class="upgrade" data-page="pricing">Explore Plans →</button>
+    </div>
+    <button class="nav-btn" id="logoutBtn"><span class="ico">⇥</span> Log out</button>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+ <div class="top-left">
+  <button class="icon-btn mobile-menu" id="menuBtn">☰</button>
+  <h3 id="pageTitle">Dashboard</h3>
+ </div>
+ <div class="top-right">
+  <button class="icon-btn" title="Notifications">♧</button>
+  <div class="avatar" id="topAvatar">Z</div>
+ </div>
+</header>
+
+<div class="content">
+<section class="page active" id="home">
+ <div class="welcome">
+  <span class="welcome-tag">✦ YOUR PERSONAL AI WORKSPACE</span>
+  <h1>Welcome to Zynora AI.</h1>
+  <p>Think smarter, create faster and get more done. Everything you need, powered by AI, in one beautiful workspace.</p>
+ </div>
+ <div class="stats">
+  <div class="stat"><span class="stat-icon">✧</span><h3 id="chatCount">0</h3><p>Conversations</p></div>
+  <div class="stat"><span class="stat-icon">✎</span><h3 id="writeCount">0</h3><p>Writing projects</p></div>
+  <div class="stat"><span class="stat-icon">⚡</span><h3>AI</h3><p>Your creative assistant</p></div>
+ </div>
+ <div class="section-title"><h2>Explore AI tools</h2><span>Choose your workspace</span></div>
+ <div class="tools-grid">
+  <div class="tool-card" data-page="chat"><div class="tool-icon purple">✧</div><h3>AI Assistant</h3><p>Ask questions and explore ideas.</p></div>
+  <div class="tool-card" data-page="writing"><div class="tool-icon blue">✎</div><h3>AI Writer</h3><p>Create emails, blogs and content.</p></div>
+  <div class="tool-card" data-page="translate"><div class="tool-icon pink">文</div><h3>Translator</h3><p>Translate text between languages.</p></div>
+  <div class="tool-card" data-page="pdf"><div class="tool-icon orange">▤</div><h3>PDF Tools</h3><p>Upload and work with documents.</p></div>
+  <div class="tool-card" data-page="chat"><div class="tool-icon green">◈</div><h3>Idea Generator</h3><p>Discover new ideas and inspiration.</p></div>
+  <div class="tool-card" data-page="writing"><div class="tool-icon yellow">✦</div><h3>Social Media</h3><p>Generate captions and post ideas.</p></div>
+ </div>
+ <footer>© 2026 Zynora AI. All rights reserved.</footer>
+</section>
+
+<section class="page" id="chat">
+ <div class="chat-layout">
+  <div class="chat-heading"><h2>✧ Zynora AI Assistant</h2><p>Your intelligent workspace companion</p></div>
+  <div class="chat-messages" id="messages">
+   <div class="message bot">Hello! Welcome to Zynora AI. 👋
+
+I'm your AI workspace assistant. What would you like to work on today?
+
+Note: Connect the secure AI backend to activate live AI responses.</div>
+  </div>
+  <div class="chat-input">
+   <div class="chat-input-wrap">
+    <textarea id="chatInput" placeholder="Ask anything..."></textarea>
+    <button class="send-btn" id="sendBtn">➤</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="writing">
+ <div class="tool-workspace">
+  <h2>✎ AI Writer</h2><p>Create professional content for your work, business and everyday life.</p>
+  <label class="field-label">What do you want to create?</label>
+  <select class="field" id="writingType">
+   <option>Professional Email</option><option>Blog Article</option><option>Social Media Caption</option><option>Product Description</option><option>Business Proposal</option><option>Creative Story</option><option>Rewrite Text</option>
+  </select>
+  <label class="field-label">Describe your topic or paste your text</label>
+  <textarea class="field" id="writingInput" placeholder="Write your topic or text here..."></textarea>
+  <button class="primary-btn" id="writeBtn">Generate Content ✦</button>
+  <div class="output" id="writingOutput">Your generated content will appear here.</div>
+  <button class="secondary-btn" id="copyWriting">Copy Content</button>
+ </div>
+</section>
+
+<section class="page" id="translate">
+ <div class="tool-workspace">
+  <h2>文 AI Translator</h2><p>Translate text with a simple and intuitive workspace.</p>
+  <label class="field-label">Translate from</label>
+  <select class="field" id="fromLang"><option>Auto Detect</option><option>English</option><option>Urdu</option><option>Arabic</option><option>Spanish</option><option>French</option><option>German</option><option>Chinese</option></select>
+  <label class="field-label">Translate to</label>
+  <select class="field" id="toLang"><option>English</option><option>Urdu</option><option>Arabic</option><option>Spanish</option><option>French</option><option>German</option><option>Chinese</option></select>
+  <label class="field-label">Your text</label>
+  <textarea class="field" id="translateInput" placeholder="Enter text to translate..."></textarea>
+  <button class="primary-btn" id="translateBtn">Translate ✦</button>
+  <div class="output" id="translateOutput">Translation will appear here.</div>
+  <button class="secondary-btn" id="copyTranslate">Copy Translation</button>
+ </div>
+</section>
+
+<section class="page" id="pdf">
+ <div class="tool-workspace">
+  <h2>▤ PDF Workspace</h2><p>Select a PDF document to prepare it for AI-powered analysis.</p>
+  <label class="field-label">Upload your PDF</label>
+  <input class="field" type="file" id="pdfFile" accept=".pdf,application/pdf">
+  <div class="output" id="pdfOutput">No document selected.</div>
+  <p style="margin-top:15px;font-size:11px;color:#85889e">PDF summarization and document analysis will be activated when the secure backend is connected. Your document is not uploaded by this demo interface.</p>
+ </div>
+</section>
+
+<section class="page" id="history">
+ <div class="section-title"><h2>Your conversations</h2><button class="secondary-btn" id="clearHistory">Clear history</button></div>
+ <div class="tool-workspace" id="historyList"><div class="history-empty"><div class="big">◷</div><h3>No conversations yet</h3><p>Start chatting with Zynora AI to see your history here.</p></div></div>
+</section>
+
+<section class="page" id="profile">
+ <div class="profile-card">
+  <div class="avatar" style="width:65px;height:65px;font-size:25px;margin-bottom:17px" id="profileAvatar">Z</div>
+  <h2 id="profileName">Zynora User</h2>
+  <p id="profileEmail" style="color:#85889e;font-size:12px;margin:7px 0 20px">Guest account</p>
+  <label class="field-label">Display name</label>
+  <input class="field" id="displayName" placeholder="Your name">
+  <button class="primary-btn" id="saveProfile">Save Profile</button>
+  <p style="font-size:11px;color:#85889e;margin-top:20px">Account settings and cloud profile sync will be enabled after Firebase configuration.</p>
+ </div>
+</section>
+
+<section class="page" id="pricing">
+ <div class="section-title"><h2>Choose your plan</h2><span>Plans are proposed, checkout not yet connected.</span></div>
+ <div class="tools-grid">
+  <div class="tool-card"><h3>Free</h3><h2 style="margin:15px 0">$0</h2><p>Explore the Zynora experience.</p></div>
+  <div class="tool-card"><h3>Plus</h3><h2 style="margin:15px 0">$9<span style="font-size:12px">/mo</span></h2><p>For everyday productivity.</p></div>
+  <div class="tool-card"><h3>Pro</h3><h2 style="margin:15px 0">$19<span style="font-size:12px">/mo</span></h2><p>For creators and professionals.</p></div>
+ </div>
+ </section>
+</div>
+</main>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+ getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+ signOut, onAuthStateChanged, updateProfile
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+ apiKey:"AIzaSyAILlxQrmZqK95U7a20H0Qud4Ik2dlGHAk",
+ authDomain:"zynora-ai-cce57.firebaseapp.com",
+ projectId:"zynora-ai-cce57",
+ storageBucket:"zynora-ai-cce57.firebasestorage.app",
+ messagingSenderId:"568147836703",
+ appId:"1:568147836703:web:b122a6683aba61a9f47a2a",
+ measurementId:"G-1EC99MY00X"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+let currentUser = null;
+let conversations = JSON.parse(localStorage.getItem("zynoraHistory") || "[]");
+let writingCount = Number(localStorage.getItem("zynoraWritingCount") || 0);
+
+const $ = id => document.getElementById(id);
+
+function navigate(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=$(page);
+ if(target) target.classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const titles={home:"Dashboard",chat:"AI Assistant",writing:"AI Writer",translate:"Translator",pdf:"PDF Tools",history:"Chat History",profile:"My Account",pricing:"Plans"};
+ $("pageTitle").textContent=titles[page]||"Zynora AI";
+ $("sidebar").classList.remove("open");
+ updateStats();
+}
+document.querySelectorAll("[data-page]").forEach(el=>{
+ el.addEventListener("click",()=>navigate(el.dataset.page));
+});
+$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
+
+function updateStats(){
+ $("chatCount").textContent=conversations.length;
+ $("writeCount").textContent=writingCount;
+}
+function updateUser(user){
+ currentUser=user;
+ if(user){
+  const name=user.displayName || user.email?.split("@")[0] || "User";
+  $("topAvatar").textContent=name.charAt(0).toUpperCase();
+  $("profileAvatar").textContent=name.charAt(0).toUpperCase();
+  $("profileName").textContent=name;
+  $("profileEmail").textContent=user.email || "";
+  $("displayName").value=user.displayName || "";
+ }else{
+  $("topAvatar").textContent="Z";
+  $("profileAvatar").textContent="Z";
+  $("profileName").textContent="Zynora Guest";
+  $("profileEmail").textContent="Not signed in";
+ }
+}
+onAuthStateChanged(auth,user=>updateUser(user));
+
+$("logoutBtn").onclick=async()=>{
+ if(!currentUser){alert("You are not signed in.");return;}
+ try{await signOut(auth);alert("Logged out successfully.");}
+ catch(e){alert(e.message);}
+};
+
+// Basic chat UI. Live AI requires a secure backend.
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="message "+type;
+ div.textContent=text;
+ $("messages").appendChild(div);
+ $("messages").scrollTop=$("messages").scrollHeight;
+}
+function saveHistory(question){
+ conversations.unshift({question,date:new Date().toLocaleString()});
+ conversations=conversations.slice(0,50);
+ localStorage.setItem("zynoraHistory",JSON.stringify(conversations));
+ updateStats();
+}
+$("sendBtn").onclick=()=>{
+ const input=$("chatInput");
+ const question=input.value.trim();
+ if(!question)return;
+ addMessage(question,"user");
+ saveHistory(question);
+ input.value="";
+ addMessage("Your message is ready. Connect the secure AI backend to receive live AI-generated answers. Your API key must stay on the server, never inside this website.","bot");
+};
+$("chatInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("sendBtn").click();}
+});
+
+$("writeBtn").onclick=()=>{
+ const topic=$("writingInput").value.trim();
+ if(!topic){alert("Please enter a topic or text first.");return;}
+ $("writingOutput").textContent="Backend connection required. Your selected content type is: "+$("writingType").value+". Your input has been prepared for AI generation. Connect the secure AI backend to generate real content.";
+ writingCount++;
+ localStorage.setItem("zynoraWritingCount",writingCount);
+ updateStats();
+};
+$("translateBtn").onclick=()=>{
+ const input=$("translateInput").value.trim();
+ if(!input){alert("Please enter text first.");return;}
+ $("translateOutput").textContent="Backend connection required. Translation request prepared: "+$("fromLang").value+" → "+$("toLang").value+". Connect the secure AI backend to receive a real translation.";
+};
+$("copyWriting").onclick=()=>copyText($("writingOutput").textContent);
+$("copyTranslate").onclick=()=>copyText($("translateOutput").textContent);
+function copyText(text){
+ if(!text)return;
+ navigator.clipboard?.writeText(text).then(()=>alert("Copied!")).catch(()=>alert("Please select and copy the text."));
+}
+$("pdfFile").onchange=e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ if(file.type!=="application/pdf"){alert("Please select a PDF file.");return;}
+ $("pdfOutput").textContent="Selected: "+file.name+" ("+(file.size/1024/1024).toFixed(2)+" MB). File is selected locally; no upload or analysis has happened.";
+};
+$("clearHistory").onclick=()=>{
+ if(confirm("Clear all local chat history?")){
+  conversations=[];
+  localStorage.removeItem("zynoraHistory");
+  $("historyList").innerHTML='<div class="history-empty"><div class="big">◷</div><h3>No conversations yet</h3><p>Start chatting with Zynora AI to see your history here.</p></div>';
+  updateStats();
+ }
+};
+$("saveProfile").onclick=async()=>{
+ if(!currentUser){alert("Sign in first to save your profile.");return;}
+ const name=$("displayName").value.trim();
+ if(!name){alert("Enter your name.");return;}
+ try{
+  await updateProfile(currentUser,{displayName:name});
+  updateUser(auth.currentUser);
+  alert("Profile updated.");
+ }catch(e){alert(e.message);}
+};
+function renderHistory(){
+ if(!conversations.length)return;
+ $("historyList").innerHTML="";
+ conversations.forEach(item=>{
+  const div=document.createElement("div");
+  div.style.cssText="padding:14px;border-bottom:1px solid #ececf3;font-size:13px";
+  const title=document.createElement("strong");
+  title.textContent=item.question;
+  const date=document.createElement("p");
+  date.style.cssText="font-size:10px;color:#85889e;margin-top:6px";
+  date.textContent=item.date;
+  div.append(title,date);
+  $("historyList").appendChild(div);
+ });
+}
+const historyObserver=new MutationObserver(renderHistory);
+historyObserver.observe($("historyList"),{childList:true});
+renderHistory();
+updateStats();
+
+// Expose auth helpers for the login screen added in the next setup step.
+window.zynoraAuth = {
+ createAccount: async(email,password)=>createUserWithEmailAndPassword(auth,email,password),
+ login: async(email,password)=>signInWithEmailAndPassword(auth,email,password),
+ logout: async()=>signOut(auth)
+};
+</script>
+</body>
+</html>
+
