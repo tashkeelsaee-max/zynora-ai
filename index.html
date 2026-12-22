@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Zynora AI — Turn Every Visitor Into A Customer</title>
+<meta name="description" content="Convert website visitors into customers with Zynora AI. Your intelligent AI sales and customer support agent, available 24/7.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue:#4567f5;
+  --blue2:#6b80ff;
+  --ink:#17213a;
+  --muted:#788198;
+  --line:#e9edf5;
+  --bg:#ffffff;
+  --soft:#f6f8ff;
+  --green:#18a878;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  color:var(--ink);
+  background:white;
+  overflow-x:hidden;
+}
+button,a{font:inherit}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,91%);margin:auto}
+nav{
+  height:78px;display:flex;align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #f0f1f6;
+  position:sticky;top:0;background:#ffffffed;
+  backdrop-filter:blur(16px);z-index:100;
+}
+.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:-1px}
+.logo-icon{
+ width:37px;height:37px;border-radius:12px;
+ background:linear-gradient(135deg,#4567f5,#8d75ff);
+ color:white;display:grid;place-items:center;
+ font-weight:800;font-size:20px;
+ box-shadow:0 5px 15px #4567f533;
+}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;align-items:center;gap:32px;font-size:14px;color:#5d6680;font-weight:600}
+.navlinks a:hover{color:var(--blue)}
+.navright{display:flex;align-items:center;gap:20px}
+.login{font-size:14px;font-weight:700}
+.btn{
+ border:0;border-radius:10px;padding:13px 21px;
+ background:var(--blue);color:white;font-weight:700;
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:9px;transition:.2s;
+ box-shadow:0 5px 14px #4567f529;
+}
+.btn:hover{transform:translateY(-2px);background:#3454e7}
+.btn-outline{
+ background:white;color:var(--ink);
+ border:1px solid #dfe4f0;box-shadow:none;
+}
+.btn-outline:hover{background:var(--soft);color:var(--blue)}
+.menu-btn{display:none;background:none;border:0;font-size:25px}
+.hero{
+ padding:95px 0 85px;
+ background:radial-gradient(ellipse at 50% 0%,#eef1ff 0%,white 65%);
+ text-align:center;position:relative;
+}
+.pill{
+ display:inline-flex;align-items:center;gap:8px;
+ background:#eef1ff;color:var(--blue);
+ border:1px solid #e0e5ff;
+ padding:8px 15px;border-radius:30px;
+ font-size:12px;font-weight:700;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:#24ba86}
+.hero h1{
+ font-family:Manrope,sans-serif;
+ font-size:clamp(42px,6.5vw,76px);
+ line-height:1.09;letter-spacing:-3.8px;
+ max-width:850px;margin:25px auto 20px;
+ font-weight:800;
+}
+.gradient{
+ background:linear-gradient(100deg,#4567f5,#9272f7);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero> .container>p{
+ max-width:620px;margin:0 auto;color:var(--muted);
+ font-size:17px;line-height:1.8;
+}
+.hero-actions{display:flex;justify-content:center;gap:13px;margin-top:30px;flex-wrap:wrap}
+.hero-note{font-size:12px;color:#9099ac;margin-top:19px}
+.preview{
+ max-width:920px;margin:65px auto 0;
+ background:white;border:1px solid #e6eaf3;
+ border-radius:17px;box-shadow:0 25px 80px #27376d13;
+ overflow:hidden;text-align:left;
+}
+.preview-top{
+ height:48px;border-bottom:1px solid var(--line);
+ display:flex;align-items:center;padding:0 17px;gap:7px;
+}
+.circle{width:9px;height:9px;border-radius:50%;background:#e5e9f1}
+.preview-url{margin-left:12px;font-size:11px;color:#98a0b2}
+.preview-body{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:25px}
+.preview-panel{background:#f8f9fd;border:1px solid #edf0f6;border-radius:13px;padding:20px}
+.panel-label{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:17px}
+.metric{font-size:29px;font-weight:800;letter-spacing:-1px}
+.metric-sub{font-size:11px;color:var(--green);margin-top:6px}
+.chart{height:115px;display:flex;align-items:end;gap:9px;padding-top:15px}
+.chart i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(0deg,#4567f5,#98a7ff)}
+.chat-demo{background:white;border:1px solid #e8ebf3;border-radius:12px;overflow:hidden}
+.chat-head{background:#4567f5;color:white;padding:12px;font-size:12px;font-weight:700}
+.chat-msg{padding:12px;font-size:11px;color:#4e5870;line-height:1.6}
+.chat-bubble{background:#eef1ff;padding:11px;border-radius:10px;margin:8px 0}
+.chat-reply{background:#f4f6fa;padding:10px;border-radius:10px;margin:8px 0 8px 25px}
+.section{padding:90px 0}
+.section-head{text-align:center;max-width:670px;margin:0 auto 45px}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.6px}
+.section-head h2{
+ font-family:Manrope,sans-serif;font-size:clamp(30px,4vw,45px);
+ letter-spacing:-1.7px;margin:14px 0;
+}
+.section-head p{color:var(--muted);line-height:1.8;font-size:15px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{
+ padding:27px;border:1px solid var(--line);border-radius:16px;
+ transition:.25s;background:white;
+}
+.feature:hover{transform:translateY(-5px);box-shadow:0 15px 35px #1c2b5810;border-color:#cbd5ff}
+.feature-icon{
+ width:47px;height:47px;border-radius:13px;
+ display:grid;place-items:center;font-size:21px;
+ background:#eff2ff;margin-bottom:20px;
+}
+.feature h3{font-size:17px;margin-bottom:10px}
+.feature p{font-size:13px;line-height:1.8;color:var(--muted)}
+.steps{background:#f8f9ff}
+.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{padding:28px;background:white;border:1px solid var(--line);border-radius:15px}
+.step-num{font-size:13px;color:var(--blue);font-weight:800}
+.step h3{margin:17px 0 10px;font-size:18px}
+.step p{color:var(--muted);font-size:13px;line-height:1.8}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.price-card{
+ border:1px solid var(--line);border-radius:17px;padding:30px;
+ position:relative;background:white;
+}
+.price-card.popular{border:2px solid var(--blue);box-shadow:0 12px 35px #4567f51a}
+.popular-tag{
+ position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+ background:var(--blue);color:white;padding:6px 15px;
+ border-radius:20px;font-size:10px;font-weight:800;white-space:nowrap;
+}
+.plan{font-size:17px;font-weight:800}
+.plan-desc{color:var(--muted);font-size:12px;margin:10px 0 22px}
+.price{font-size:42px;font-weight:800;letter-spacing:-2px}
+.price small{font-size:13px;color:var(--muted);letter-spacing:0;font-weight:500}
+.price-card .btn{width:100%;margin:20px 0}
+.price-list{list-style:none;display:grid;gap:14px;margin-top:23px}
+.price-list li{font-size:12px;color:#58627a}
+.price-list li:before{content:"✓";color:var(--green);font-weight:800;margin-right:10px}
+.faq-wrap{max-width:760px;margin:auto}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{
+ width:100%;background:white;border:0;text-align:left;
+ padding:21px 5px;font-weight:700;font-size:15px;
+ display:flex;justify-content:space-between;gap:12px;color:var(--ink);
+}
+.faq-a{display:none;color:var(--muted);font-size:13px;line-height:1.8;padding:0 5px 20px}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .plus{transform:rotate(45deg)}
+.plus{color:var(--blue);font-size:22px;transition:.2s}
+.cta{
+ background:linear-gradient(115deg,#4567f5,#7d69f5);
+ border-radius:22px;padding:65px 25px;text-align:center;color:white;
+}
+.cta h2{font-family:Manrope,sans-serif;font-size:clamp(29px,4vw,43px);letter-spacing:-1px}
+.cta p{opacity:.85;margin:14px auto 25px;max-width:500px;line-height:1.8;font-size:14px}
+.cta .btn{background:white;color:var(--blue);box-shadow:none}
+footer{padding:60px 0 25px;background:#fafbfe;border-top:1px solid var(--line)}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+.footer-about p{max-width:270px;color:var(--muted);font-size:13px;line-height:1.8;margin-top:15px}
+.footer-col h4{font-size:13px;margin-bottom:18px}
+.footer-col a{display:block;color:var(--muted);font-size:12px;margin-bottom:13px}
+.footer-col a:hover{color:var(--blue)}
+.footer-bottom{border-top:1px solid var(--line);margin-top:40px;padding-top:22px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal{
+ display:none;position:fixed;inset:0;background:#101a3580;
+ z-index:300;align-items:center;justify-content:center;padding:18px;
+}
+.modal.show{display:flex}
+.modal-box{
+ background:white;width:min(420px,100%);padding:30px;
+ border-radius:18px;position:relative;box-shadow:0 20px 70px #0002;
+}
+.modal-close{position:absolute;right:18px;top:15px;background:none;border:0;font-size:24px;color:#8790a5}
+.modal-box h2{font-size:24px;margin:12px 0 7px}
+.modal-box>p{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.7}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+.field input{width:100%;padding:13px;border:1px solid #e2e6ef;border-radius:9px;outline:none;font:inherit;font-size:13px}
+.field input:focus{border-color:var(--blue)}
+.modal-box form .btn{width:100%;margin-top:8px}
+.form-note{font-size:11px;color:var(--muted);margin-top:15px;text-align:center}
+.toast{
+ position:fixed;bottom:22px;left:50%;transform:translate(-50%,100px);
+ opacity:0;background:#17213a;color:white;padding:13px 20px;
+ border-radius:10px;font-size:12px;z-index:500;transition:.3s;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.chat-launch{
+ position:fixed;bottom:22px;right:22px;z-index:150;
+ border:0;background:var(--blue);color:white;
+ width:57px;height:57px;border-radius:50%;font-size:23px;
+ box-shadow:0 8px 25px #4567f555;
+}
+.chat-window{
+ display:none;position:fixed;bottom:90px;right:22px;width:min(340px,calc(100vw - 35px));
+ background:white;border:1px solid var(--line);border-radius:15px;
+ box-shadow:0 15px 50px #1a275326;z-index:150;overflow:hidden;
+}
+.chat-window.show{display:block}
+.chat-window-head{background:var(--blue);color:white;padding:17px;font-weight:700;font-size:14px}
+.chat-window-body{height:260px;padding:15px;overflow:auto;font-size:12px;line-height:1.7}
+.live-message{padding:10px;background:#f0f2ff;border-radius:10px;margin:8px 0;max-width:90%}
+.user-message{padding:10px;background:#eaf7f2;border-radius:10px;margin:8px 0 8px auto;max-width:90%}
+.chat-input{display:flex;border-top:1px solid var(--line);padding:10px;gap:7px}
+.chat-input input{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0;font-size:12px;outline:none}
+.chat-input button{background:var(--blue);color:white;border:0;border-radius:8px;padding:0 13px}
+@media(max-width:800px){
+ .navlinks{
+ display:none;position:absolute;top:78px;left:0;width:100%;
+ background:white;padding:20px 5%;border-bottom:1px solid var(--line);
+ flex-direction:column;align-items:flex-start;gap:22px;
+ }
+ .navlinks.open{display:flex}
+ .menu-btn{display:block}
+ .navright .login{display:none}
+ .features,.step-grid,.pricing-grid{grid-template-columns:1fr 1fr}
+ .footer-top{grid-template-columns:1fr 1fr}
+ .hero{padding-top:70px}
+ .hero h1{letter-spacing:-2px}
+}
+@media(max-width:520px){
+ .features,.step-grid,.pricing-grid{grid-template-columns:1fr}
+ .preview-body{grid-template-columns:1fr;padding:14px}
+ .footer-top{grid-template-columns:1fr 1fr}
+ .hero h1{font-size:43px}
+ .section{padding:70px 0}
+ .cta{padding:45px 20px}
+ .navright>.btn{padding:10px 13px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+  <a href="#" class="logo"><div class="logo-icon">Z</div>Zynora<span>AI</span></a>
+  <div class="navlinks" id="navlinks">
+   <a href="#features">Features</a>
+   <a href="#how">How it works</a>
+   <a href="#pricing">Pricing</a>
+   <a href="#faq">FAQ</a>
+  </div>
+  <div class="navright">
+   <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+   <button class="login" onclick="openModal('login')">Log in</button>
+   <button class="btn" onclick="openModal('signup')">Get started ↗</button>
+  </div>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="container">
+  <div class="pill"><span class="dot"></span> YOUR AI SALES ASSISTANT · AVAILABLE 24/7</div>
+  <h1>Turn Every Visitor<br>Into A <span class="gradient">Customer.</span></h1>
+  <p>Meet your new AI sales agent. Automatically engage visitors, answer questions, capture leads and help grow your business — around the clock.</p>
+  <div class="hero-actions">
+   <button class="btn" onclick="openModal('signup')">Start Your Free Trial ↗</button>
+   <a class="btn btn-outline" href="#how">Explore How It Works →</a>
+  </div>
+  <div class="hero-note">No credit card required · Cancel anytime · Built for growing businesses</div>
+
+  <div class="preview">
+   <div class="preview-top">
+    <span class="circle"></span><span class="circle"></span><span class="circle"></span>
+    <span class="preview-url">app.zynora.ai / dashboard</span>
+   </div>
+   <div class="preview-body">
+    <div class="preview-panel">
+     <div class="panel-label">LEADS CAPTURED · DEMO DATA</div>
+     <div class="metric">1,284</div>
+     <div class="metric-sub">↑ Sample dashboard metric</div>
+     <div class="chart">
+      <i style="height:35%"></i><i style="height:48%"></i>
+      <i style="height:42%"></i><i style="height:67%"></i>
+      <i style="height:58%"></i><i style="height:83%"></i>
+      <i style="height:73%"></i><i style="height:100%"></i>
+     </div>
+    </div>
+    <div class="preview-panel">
+     <div class="panel-label">AI CONVERSATION · DEMO</div>
+     <div class="chat-demo">
+      <div class="chat-head">✦ Zynora AI Assistant</div>
+      <div class="chat-msg">
+       <div class="chat-bubble">Hello! 👋 How can I help you today?</div>
+       <div class="chat-reply">I need a plumbing service.</div>
+       <div class="chat-bubble">Absolutely! What type of service do you need?</div>
+       <div class="chat-reply">Pipe repair.</div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="section" id="features">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">POWERFUL FEATURES</div>
+   <h2>Everything you need to <span class="gradient">grow faster.</span></h2>
+   <p>One intelligent platform to manage conversations, capture opportunities and turn website visitors into valuable business leads.</p>
+  </div>
+  <div class="features">
+   <article class="feature">
+    <div class="feature-icon">✦</div>
+    <h3>AI-Powered Conversations</h3>
+    <p>Engage website visitors with an intelligent assistant that answers questions using your business information.</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">♧</div>
+    <h3>Smart Lead Capture</h3>
+    <p>Collect customer names, contact details and service requirements through natural conversations.</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">◷</div>
+    <h3>24/7 Availability</h3>
+    <p>Give customers a way to reach your business even when your team is offline.</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">▤</div>
+    <h3>Lead Dashboard</h3>
+    <p>Organize incoming enquiries and review customer details from one central workspace.</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">⌁</div>
+    <h3>Easy Installation</h3>
+    <p>Add a chat widget to your website with a simple installation snippet.</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">▥</div>
+    <h3>Business Analytics</h3>
+    <p>Understand conversations, lead activity and how customers interact with your website.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section steps" id="how">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">SIMPLE SETUP</div>
+   <h2>Get started in <span class="gradient">three steps.</span></h2>
+   <p>Getting your AI assistant ready for your business should be simple.</p>
+  </div>
+  <div class="step-grid">
+   <div class="step">
+    <div class="step-num">STEP 01</div>
+    <h3>Create your account</h3>
+    <p>Set up your business profile and tell Zynora about your services, products and customer needs.</p>
+   </div>
+   <div class="step">
+    <div class="step-num">STEP 02</div>
+    <h3>Train your AI agent</h3>
+    <p>Add your business information, FAQs and service details to configure your assistant.</p>
+   </div>
+   <div class="step">
+    <div class="step-num">STEP 03</div>
+    <h3>Connect your website</h3>
+    <p>Install the chat widget and start receiving customer enquiries in your dashboard.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="pricing">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">SIMPLE PRICING</div>
+   <h2>Plans that grow with <span class="gradient">your business.</span></h2>
+   <p>Choose a plan that matches your business needs. Upgrade as your customer conversations grow.</p>
+  </div>
+  <div class="pricing-grid">
+   <div class="price-card">
+    <div class="plan">Starter</div>
+    <div class="plan-desc">For small businesses getting started.</div>
+    <div class="price">$49<small> / month</small></div>
+    <button class="btn btn-outline" onclick="choosePlan('Starter')">Choose Starter</button>
+    <ul class="price-list">
+     <li>1 AI agent</li>
+     <li>Website chat widget</li>
+     <li>Basic lead capture</li>
+     <li>Knowledge base</li>
+     <li>Basic analytics</li>
+    </ul>
+   </div>
+   <div class="price-card popular">
+    <div class="popular-tag">MOST POPULAR</div>
+    <div class="plan">Growth</div>
+    <div class="plan-desc">For businesses ready to grow.</div>
+    <div class="price">$99<small> / month</small></div>
+    <button class="btn" onclick="choosePlan('Growth')">Choose Growth ↗</button>
+    <ul class="price-list">
+     <li>Everything in Starter</li>
+     <li>Advanced lead qualification</li>
+     <li>Appointment requests</li>
+     <li>Advanced analytics</li>
+     <li>Custom chat appearance</li>
+     <li>Priority support</li>
+    </ul>
+   </div>
+   <div class="price-card">
+    <div class="plan">Business</div>
+    <div class="plan-desc">For growing teams and companies.</div>
+    <div class="price">$199<small> / month</small></div>
+    <button class="btn btn-outline" onclick="choosePlan('Business')">Choose Business</button>
+    <ul class="price-list">
+     <li>Everything in Growth</li>
+     <li>Multiple AI agents</li>
+     <li>Team access</li>
+     <li>Advanced integrations</li>
+     <li>Higher usage limits</li>
+     <li>Dedicated support</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="faq" style="background:#fafbff">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">QUESTIONS & ANSWERS</div>
+   <h2>Frequently asked <span class="gradient">questions.</span></h2>
+   <p>Everything you need to know before getting started.</p>
+  </div>
+  <div class="faq-wrap">
+   <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">What is Zynora AI? <span class="plus">+</span></button>
+    <div class="faq-a">Zynora AI is a planned AI-powered customer support and lead conversion platform for businesses. It is designed to help companies engage website visitors and capture enquiries.</div>
+   </div>
+   <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Do I need coding knowledge? <span class="plus">+</span></button>
+    <div class="faq-a">Our goal is to make setup simple, with an installation snippet that can be added to your website.</div>
+   </div>
+   <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Can it work 24/7? <span class="plus">+</span></button>
+    <div class="faq-a">The planned hosted AI service will be available around the clock, subject to service availability and configuration.</div>
+   </div>
+   <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Can I change my plan? <span class="plus">+</span></button>
+    <div class="faq-a">The planned subscription system will support plan changes. Actual subscription management will be enabled after payment integration.</div>
+   </div>
+   <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">Is Zynora AI available now? <span class="plus">+</span></button>
+    <div class="faq-a">This is the initial website preview. AI services, customer accounts and subscription payments are not activated yet.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="cta">
+   <h2>Ready to turn visitors<br>into customers?</h2>
+   <p>Give your business a smarter way to engage visitors, capture leads and manage customer enquiries.</p>
+   <button class="btn" onclick="openModal('signup')">Get Started With Zynora ↗</button>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container">
+  <div class="footer-top">
+   <div class="footer-about">
+    <a href="#" class="logo"><div class="logo-icon">Z</div>Zynora<span>AI</span></a>
+    <p>Smarter conversations. Better customer experiences. A better way to grow your business.</p>
+   </div>
+   <div class="footer-col">
+    <h4>Product</h4>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+   </div>
+   <div class="footer-col">
+    <h4>Company</h4>
+    <a href="#faq">About Zynora</a>
+    <a href="mailto:hello@zynora.ai">Contact</a>
+   </div>
+   <div class="footer-col">
+    <h4>Legal</h4>
+    <a href="#faq">Privacy Policy</a>
+    <a href="#faq">Terms of Service</a>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   <span>© 2026 Zynora AI. All rights reserved.</span>
+   <span>Built for smarter business growth.</span>
+  </div>
+ </div>
+</footer>
+
+<!-- Account Modal -->
+<div class="modal" id="accountModal">
+ <div class="modal-box">
+  <button class="modal-close" onclick="closeModal()">×</button>
+  <div class="logo"><div class="logo-icon">Z</div>Zynora<span>AI</span></div>
+  <h2 id="modalTitle">Create your account</h2>
+  <p id="modalDescription">Start your journey with Zynora AI.</p>
+  <form id="accountForm">
+   <div class="field">
+    <label>Your name</label>
+    <input type="text" id="accountName" placeholder="John Smith" required>
+   </div>
+   <div class="field">
+    <label>Business email</label>
+    <input type="email" id="accountEmail" placeholder="you@company.com" required>
+   </div>
+   <div class="field">
+    <label>Password</label>
+    <input type="password" id="accountPassword" placeholder="At least 8 characters" minlength="8" required>
+   </div>
+   <button class="btn" type="submit" id="accountSubmit">Create account →</button>
+  </form>
+  <div class="form-note">Preview only. Secure account registration will be activated with our backend.</div>
+ </div>
+</div>
+
+<!-- Demo Chat -->
+<button class="chat-launch" onclick="toggleChat()" aria-label="Open demo chat">✦</button>
+<div class="chat-window" id="chatWindow">
+ <div class="chat-window-head">✦ Zynora AI · Demo Assistant</div>
+ <div class="chat-window-body" id="chatBody">
+  <div class="live-message">Hi there! 👋 Welcome to Zynora AI. How can I help you?</div>
+ </div>
+ <form class="chat-input" id="chatForm">
+  <input id="chatText" placeholder="Type a message..." required>
+  <button type="submit">➤</button>
+ </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function toggleMenu(){
+ document.getElementById('navlinks').classList.toggle('open');
+}
+document.querySelectorAll('#navlinks a').forEach(a=>{
+ a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open'));
+});
+
+function toggleFaq(button){
+ const item=button.parentElement;
+ item.classList.toggle('open');
+}
+
+let selectedPlan='';
+function choosePlan(plan){
+ selectedPlan=plan;
+ openModal('signup');
+ showToast(plan+' plan selected. Account signup is in preview mode.');
+}
+
+function openModal(mode){
+ const modal=document.getElementById('accountModal');
+ const login=mode==='login';
+ document.getElementById('modalTitle').textContent=login?'Welcome back':'Create your account';
+ document.getElementById('modalDescription').textContent=login?'Sign in to your Zynora AI workspace.':'Start your journey with Zynora AI.';
+ document.getElementById('accountSubmit').textContent=login?'Sign in →':'Create account →';
+ document.getElementById('accountName').parentElement.style.display=login?'none':'block';
+ modal.classList.add('show');
+}
+function closeModal(){
+ document.getElementById('accountModal').classList.remove('show');
+}
+document.getElementById('accountModal').addEventListener('click',e=>{
+ if(e.target.id==='accountModal')closeModal();
+});
+document.getElementById('accountForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ showToast('Preview only: backend authentication is not connected yet.');
+});
+
+function showToast(message){
+ const toast=document.getElementById('toast');
+ toast.textContent=message;
+ toast.classList.add('show');
+ setTimeout(()=>toast.classList.remove('show'),3200);
+}
+
+function toggleChat(){
+ document.getElementById('chatWindow').classList.toggle('show');
+}
+
+document.getElementById('chatForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const input=document.getElementById('chatText');
+ const body=document.getElementById('chatBody');
+ const message=input.value.trim();
+ if(!message)return;
+ const user=document.createElement('div');
+ user.className='user-message';
+ user.textContent=message;
+ body.appendChild(user);
+ input.value='';
+ const reply=document.createElement('div');
+ reply.className='live-message';
+ reply.textContent='Thanks for your message! This is a website preview. Our live AI assistant will be connected when the backend is ready.';
+ body.appendChild(reply);
+ body.scrollTop=body.scrollHeight;
+});
+</script>
+</body>
+</html>
